@@ -19,7 +19,7 @@ public class ParserCreationOptions {
     private final @Nullable Sym startProduction;
     private final @NotNull RedefinitionOption redefinitionOption;
     private final boolean checkCorrectness;
-    private final @NotNull GrammarPrinter printer;
+    private final @NotNull GrammarPrinter printer;private final boolean alwaysStringCI;
 
     /**
      * Constructor.
@@ -35,12 +35,13 @@ public class ParserCreationOptions {
                                  @Nullable Sym startProduction,
                                  @NotNull RedefinitionOption redefinitionOption,
                                  boolean checkCorrectness,
-                                 @NotNull GrammarPrinter printer) {
+                                 @NotNull GrammarPrinter printer,
+    boolean alwaysStringCI) {
         this.whitespaceParser = whitespaceParser;
         this.startProduction = startProduction;
         this.redefinitionOption = redefinitionOption;
         this.checkCorrectness = checkCorrectness;
-        this.printer = printer;
+        this.printer = printer;this.alwaysStringCI=alwaysStringCI;
     }
 
     /**
@@ -94,6 +95,10 @@ public class ParserCreationOptions {
         return printer;
     }
 
+    public boolean isAlwaysStringCI() {
+        return alwaysStringCI;
+    }
+
     private static final boolean defaultCheckCorrectness = true;
 
     /**
@@ -112,13 +117,15 @@ public class ParserCreationOptions {
             final @Nullable Sym startProduction,
             final @Nullable RedefinitionOption redefinitionOption,
             final boolean checkCorrectness,
-            final @Nullable GrammarPrinter printer) {
+            final @Nullable GrammarPrinter printer,
+            final boolean alwaysStringCI) {
         return new ParserCreationOptions(
                 whitespaceParser,
                 startProduction,
                 redefinitionOption == null ? RedefinitionOption.defaultOption : redefinitionOption,
                 checkCorrectness,
-                printer == null ? GrammarPrinter.getDefault() : printer);
+                printer == null ? GrammarPrinter.getDefault() : printer,
+                alwaysStringCI);
     }
 
     /**
@@ -136,7 +143,8 @@ public class ParserCreationOptions {
                 whitespaceParser, startProduction,
                 redefinitionOption,
                 checkCorrectness,
-                printer);
+                printer,
+                alwaysStringCI);
     }
 
     /**
@@ -154,7 +162,8 @@ public class ParserCreationOptions {
                 whitespaceParser, startProduction,
                 redefinitionOption,
                 checkCorrectness,
-                printer);
+                printer,
+                alwaysStringCI);
     }
 
     /**
@@ -170,7 +179,8 @@ public class ParserCreationOptions {
                 whitespaceParser, startProduction,
                 redefinitionOption,
                 checkCorrectness,
-                printer);
+                printer,
+                alwaysStringCI);
     }
 
     /**
@@ -186,7 +196,8 @@ public class ParserCreationOptions {
                 whitespaceParser, startProduction,
                 redefinitionOption,
                 checkCorrectness,
-                printer);
+                printer,
+                alwaysStringCI);
     }
 
     /**
@@ -202,7 +213,8 @@ public class ParserCreationOptions {
                 whitespaceParser, startProduction,
                 redefinitionOption,
                 checkCorrectness,
-                printer);
+                printer,
+                alwaysStringCI);
     }
 
     /**
@@ -225,11 +237,11 @@ public class ParserCreationOptions {
     public static @NotNull ParserCreationOptions newWithStandardWhitespace() {
         return ParserCreationOptions
                 .getDefault()
-                .withWhitespaceParser(Parsewisp.getPredefinedWhitespaceParser("standard"));
+                .withWhitespaceParser(Parsewisp.parser("whitespace = #'\\s+'", ParserCreationOptions.getDefault()));
     }
 
     /**
-     * The default settings. Equivalent to {@link #ParserCreationOptions(Parser, Sym, RedefinitionOption, boolean, GrammarPrinter)} with using {@code null} or whichever defaults this class provides.
+     * The default settings. Equivalent to {@link #ParserCreationOptions(Parser, Sym, RedefinitionOption, boolean, GrammarPrinter,boolean)} with using {@code null} or whichever defaults this class provides.
      *
      * <p>
      * Characteristics:
@@ -242,6 +254,7 @@ public class ParserCreationOptions {
      */
     public static @NotNull ParserCreationOptions getDefault() {
         return ParserCreationOptions.create(
-                null, null, null, defaultCheckCorrectness, null);
+                null, null, null,
+                defaultCheckCorrectness, null, false);
     }
 }

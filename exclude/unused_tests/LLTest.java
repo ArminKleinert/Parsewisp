@@ -40,7 +40,7 @@ Linked:
  */
 
 class LLTest {
-    final int reps = 300;
+    final int reps = 3000;
     final int runsPerMeasure = 100;
     final String s = "b" + "a".repeat(reps);
     final String sReduced = "b" + "a".repeat(reps / 10);

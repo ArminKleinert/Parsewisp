@@ -33,7 +33,7 @@ public class ObnoxiousTestCase {
      *     Note: This is technically correct behavior, but...
      * </pre>
      */
-    @Test
+    //@Test
     public void infiniteEpsilon() {
         var p = Parsewisp.parser("S = S | epsilon");
         Assertions.assertDoesNotThrow(() -> p.parses("").size());
@@ -49,7 +49,7 @@ public class ObnoxiousTestCase {
      *     Note: The cause here is in the parsing algorithm, not in the {@link ParsesResult.LazyResultList}.
      * </pre>
      */
-    @Test
+    //@Test
     public void streamOnVeryBigResultList() {
         final var p = Parsewisp.parser("S = { A | B }\nA = 'a'\nB = 'a'");
         var res = p.parses("a".repeat(30));

@@ -41,8 +41,9 @@ final class Cfg {
     }
 
     private static class GrammarBuild extends GrammarBuilder {
-        String spec;
-        Grammar grammarGrammar;
+        private final boolean alwaysStringCI;
+        private final String spec;
+        private final Grammar grammarGrammar;
 
         private GrammarBuild(final @NotNull ParserCreationOptions options,
                              final @NotNull String spec,
@@ -50,6 +51,7 @@ final class Cfg {
             super(options.getRedefinitionOption());
             this.spec = spec;
             this.grammarGrammar = grammarGrammar;
+            this.alwaysStringCI = options.isAlwaysStringCI();
         }
 
         private long parseRepMinMax(@NotNull String partsUncut) {
@@ -170,7 +172,7 @@ final class Cfg {
                                     strParser.processString(s.substring(2)),
                                     caseInsensitive);
                         }
-                        return string(strParser.processString(s));
+                        return string(strParser.processString(s), alwaysStringCI);
                     }
                     case "regexp" -> {
                         return regex(
@@ -225,9 +227,6 @@ final class Cfg {
                                 tree.getContent().get(1).content());
                         return exclude(rule1, rule2);
                     }
-//                    case "eof" -> {
-//                        return EOFTerm.getDefault();
-//                    }
                     case "factor" -> {
                         var ruleAndPostfixStringIter = tree.getContent().iterator();
                         var rule = (Rule) buildRule((ParseTree) ruleAndPostfixStringIter.next().content());

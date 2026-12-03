@@ -1,9 +1,5 @@
 package de.kleinert.parsewisp.tests;
 
-import de.kleinert.parsewisp.Parsewisp;
-import de.kleinert.parsewisp.parser_options.ParsingOptions;
-import org.junit.jupiter.api.Test;
-
 class PerformanceTests {
 //    @Test
 //    void fullTest() throws IOException {
@@ -97,21 +93,21 @@ class PerformanceTests {
 //        System.out.println("Count of parses: " + Parsewisp.parses(p, text).size());
 //    }
 
-    @Test
-    void testNumberOfParses() // Currently tested with max=23, number is exclusive
-    {
-        final int max = 15;
-        System.out.println("\n----------------------------------\n---   Number of parses tests   ---\n----------------------------------");
-        System.gc();
-        var grammar = "S : (A | B)+\nA : 'a' | 'b'\nB : 'b' | 'a'";
-        var p = Parsewisp.parser(grammar);
-        var sb = new StringBuilder();
-        for (int n = 0; n < max; n++) {
-            int num = p.parses(sb.toString(), ParsingOptions.getDefault()).size();
-            System.out.println("Parses for " + n + ": " + num + " (Correct? "
-                    + (num == 0 || num == 1 << n)
-                    + ")");
-            sb.append("a");
-        }
-    }
+//    @Test
+//    void testNumberOfParses() // Currently tested with max=23, number is exclusive
+//    {
+//        final int max = 15;
+//        System.out.println("\n----------------------------------\n---   Number of parses tests   ---\n----------------------------------");
+//        System.gc();
+//        var grammar = "S : (A | B)+\nA : 'a' | 'b'\nB : 'b' | 'a'";
+//        var p = Parsewisp.parser(grammar);
+//        var sb = new StringBuilder();
+//        for (int n = 0; n < max; n++) {
+//            int num = p.parses(sb.toString(), ParsingOptions.getDefault()).size();
+//            System.out.println("Parses for " + n + ": " + num + " (Correct? "
+//                    + (num == 0 || num == 1 << n)
+//                    + ")");
+//            sb.append("a");
+//        }
+//    }
 }

@@ -7,8 +7,6 @@ import de.kleinert.parsewisp.parser_options.*;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Map;
-
 /**
  * The main interface for interacting with the library.
  *
@@ -97,29 +95,4 @@ public final class Parsewisp {
             throw new ParserCreationFailure(exception);
         }
     }
-
-    /**
-     * Get a whitespace parser (for use in {@link ParserCreationOptions#withWhitespaceParser(Parser)}). The parser is accessed by a keyword.
-     * <p>
-     * The defined names are the keywords {@code :standard} (ignores spaces, tabs and newlines) and {@code :comma} (which also ignores commas).
-     *
-     * @param wsParserName The key.
-     * @return A parser or null.
-     * @since 0.9.7
-     */
-    public static @Nullable Parser getPredefinedWhitespaceParser(
-            final @Nullable String wsParserName) {
-        if (wsParserName == null) {
-            return null;
-        }
-        if (predefinedWsParsers == null) {
-            predefinedWsParsers = Map.of(
-                    "standard", parser("whitespace = #'\\s+'", ParserCreationOptions.getDefault()),
-                    "comma", parser("whitespace = #'[,\\s]+'", ParserCreationOptions.getDefault())
-            );
-        }
-        return predefinedWsParsers.get(wsParserName);
-    }
-
-    private static @Nullable Map<String, Parser> predefinedWsParsers = null;
 }

@@ -27,7 +27,7 @@ public final class CfgGrammar extends GrammarBuilder {
         var cWsp = hide(nt("cWsp"));
         var ntNt = nt("nt");
         var factorNt = nt("factor");
-        var altNt = nt("alt");
+        var altNt = nt("altOrd");
 
         addProduction("rules", catUnsafe(List.of(
                 cWsp, onceOrMore(catUnsafe(List.of(nt("rule"), cWsp))))));
@@ -42,13 +42,15 @@ public final class CfgGrammar extends GrammarBuilder {
                 altNt,
                 opt(altUnsafe(List.of(string(";"), string(".")))))));
 
+        addProduction("altOrd", altUnsafe(List.of(nt("alt"), nt("ord"))).mergeToTop());
+
         addProduction("alt", catUnsafe(List.of(
-                nt("ord"),
+                nt("cat"),
                 cWsp,
                 zeroOrMore(catUnsafe(List.of(
                         hide(string("|")),
                         cWsp,
-                        nt("ord")))))));
+                        nt("cat")))))));
 
         addProduction("ord", catUnsafe(List.of(
                 nt("cat"),

@@ -696,7 +696,7 @@ class ParsewispCoreTest {
                         number = #'[0-9]+'
                         """,
                 ParserCreationOptions.getDefault().withWhitespaceParser(
-                        Parsewisp.getPredefinedWhitespaceParser("standard")));
+                        Parsewisp.parser("whitespace = #'\\s+'", ParserCreationOptions.getDefault())));
         var tree = PT.create(
                 "sentence",
                 PT.create("word", "ab"),
@@ -858,10 +858,10 @@ class ParsewispCoreTest {
 
         Assertions.assertEquals(
                 PT.create("S",
-                    new ParseFailureNode(
-                        "",
-                        Sym.sym("failure"),
-                        0, 0)),
+                        new ParseFailureNode(
+                                "",
+                                Sym.sym("failure"),
+                                0, 0)),
                 p.parse("", opts));
     }
 
@@ -869,12 +869,21 @@ class ParsewispCoreTest {
     void testStringVsStringCi() {
         var text = "AaaAaa";
 
+        var pStandard0 = Parsewisp.parser("S = 'a'+");
+        Assertions.assertTrue(pStandard0.parse(text).isFailure());
+
         var pStandard1 = Parsewisp.parser("S = %s'a'+");
         Assertions.assertTrue(pStandard1.parse(text).isFailure());
 
         var tree = PT.create("S", "a", "a", "a", "a", "a", "a");
         var pCaseInsensitive = Parsewisp.parser("S = %i'a'+");
         Assertions.assertEquals(tree, pCaseInsensitive.parse(text));
+
+        var pCaseInsensitiveOption = Parsewisp.parser("S = 'a'+",
+                ParserCreationOptions.create(
+                        null, null, null, true, null, true
+                ));
+        Assertions.assertEquals(tree, pCaseInsensitiveOption.parse(text));
     }
 
     @Test
@@ -901,7 +910,7 @@ class ParsewispCoreTest {
                         <B> = #'\\d+'
                         """,
                 ParserCreationOptions.getDefault().withWhitespaceParser(
-                        Parsewisp.getPredefinedWhitespaceParser("standard")));
+                        Parsewisp.parser("whitespace = #'\\s+'", ParserCreationOptions.getDefault())));
         var tree = PT.create("S", "foo", "123");
         var text = "foo 123";
 

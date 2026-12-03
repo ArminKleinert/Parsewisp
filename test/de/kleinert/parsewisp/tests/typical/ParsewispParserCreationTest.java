@@ -104,7 +104,8 @@ class ParsewispParserCreationTest {
                 null, Sym.sym("C"),
                 null,
                 true,
-                GrammarPrinter.getDefault());
+                GrammarPrinter.getDefault(),
+                false);
         Assertions.assertThrows(
                 ParserCreationFailure.class,
                 () -> Parsewisp.parser(grammar, options));
