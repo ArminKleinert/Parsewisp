@@ -120,7 +120,7 @@ public final class Gll {
                 final @NotNull var successResult = tramp.getSuccess();
                 final var resultTree = successResult.getResult();
                 if (!(resultTree instanceof ParseTree))
-                    throw new IllegalStateException(successResult + " in instance " + getInstanceIdForDebug());
+                    throw new IllegalStateException("ParseResult is not a parse tree: " + resultTree);
                 tramp.setSuccess(null);
                 foundResult.set(true);
                 return (ParseTree) resultTree;
@@ -481,9 +481,5 @@ public final class Gll {
         final @NotNull var result = parse(grammar, start, text, partial, iterativeDeepening, printer);
         if (!(result instanceof ParseFailure)) return result;
         return parseEmbedFailureAfterFail(grammar, start, text, ((ParseFailure) result).index(), partial, iterativeDeepening, printer);
-    }
-
-    private String getInstanceIdForDebug() {
-        return this.toString();
     }
 }

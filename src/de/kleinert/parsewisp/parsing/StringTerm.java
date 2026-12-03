@@ -55,28 +55,24 @@ public final class StringTerm extends Terminal {
 
     @Override
     public void parse(final int index, final @NotNull Gll runner) {
-        final @NotNull var text = runner.tramp().getText();
-        final var end = Integer.min(text.length(), index + getString().length());
-        final @NotNull var head = text.substring(index, end);
-
-        final @NotNull var nodeKey = makeKey(index, this);
-        if (caseInsensitive ? getString().equalsIgnoreCase(head) : getString().equals(head)) {
-            runner.pushSuccessMessage(nodeKey, getString(), end);
+        if (string.regionMatches(caseInsensitive, 0, runner.tramp().getText(), index, string.length())) {
+            runner.pushSuccessMessage(makeKey(index, this), string, index + string.length());
         } else {
-            runner.fail(nodeKey, index, this, false);
+            runner.fail(makeKey(index, this), index, this, false);
         }
     }
 
     @Override
     public void fullParse(final int index, final @NotNull Gll runner) {
         final @NotNull var text = runner.tramp().getText();
-        final var end = Integer.min(text.length(), getString().length() + index);
-        final @NotNull var head = text.substring(index, end);
-        final @NotNull var nodeKey = makeKey(index, this);
-        if (text.length() == end && (caseInsensitive ? getString().equalsIgnoreCase(head) : getString().equals(head))) {
-            runner.pushSuccessMessage(nodeKey, getString(), end);
+        final var end = string.length() + index;
+        if (text.length() == end &&
+                (caseInsensitive
+                        ? string.regionMatches(true, 0, text, index, string.length())
+                        : text.endsWith(string))) {
+            runner.pushSuccessMessage(makeKey(index, this), string, end);
         } else {
-            runner.fail(nodeKey, index, this, true);
+            runner.fail(makeKey(index, this), index, this, true);
         }
     }
 
