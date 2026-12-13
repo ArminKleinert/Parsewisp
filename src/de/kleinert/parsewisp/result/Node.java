@@ -15,7 +15,7 @@ import org.jetbrains.annotations.Nullable;
  *
  * @since 0.9.7
  */
-public sealed interface Node permits Node.NodeImpl, Node.NodeParseTree, Node.NodeString, Node.NodeTreeTag {
+public sealed interface Node permits Node.NodeImpl, Node.NodeParseTree, Node.NodeString, Node.NodeTreeTag, ParseFailureNode {
     /**
      * Takes an object and returns a node representing that object.
      *
@@ -47,7 +47,7 @@ public sealed interface Node permits Node.NodeImpl, Node.NodeParseTree, Node.Nod
      * @since 0.9.7
      */
     default @NotNull String string() {
-        return (String)content();
+        return (String) content();
     }
 
     /**
@@ -58,7 +58,7 @@ public sealed interface Node permits Node.NodeImpl, Node.NodeParseTree, Node.Nod
      * @since 0.9.7
      */
     default @NotNull ParseTree tree() {
-        return (ParseTree)content();
+        return (ParseTree) content();
     }
 
     /**

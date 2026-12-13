@@ -16,9 +16,14 @@ public record ParseFailureNode(
         @NotNull String text,
         @NotNull Sym key,
         int start,
-        int end) implements ParseResult {
+        int end) implements Node {
     @Override
     public @NotNull String toString() {
         return "[" + key + ", could not parse \"" + text + "\" at " + start + ".." + end + "]";
+    }
+
+    @Override
+    public @NotNull Object content() {
+        return this;
     }
 }

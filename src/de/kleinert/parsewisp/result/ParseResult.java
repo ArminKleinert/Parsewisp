@@ -8,7 +8,7 @@ import org.jetbrains.annotations.NotNull;
  * @since 0.9.7
  */
 public sealed interface ParseResult
-        permits ParseTree, ParseFailure, ParseFailureNode {
+        permits ParseTree, ParseFailure {
     /**
      * Takes an object and returns an appropriate subtype associated with its type.
      *

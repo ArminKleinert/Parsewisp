@@ -2,6 +2,7 @@ package de.kleinert.parsewisp.tests.typical;
 
 import de.kleinert.parsewisp.Parsewisp;
 import de.kleinert.parsewisp.parser_options.ParsingOptions;
+import de.kleinert.parsewisp.result.ParseTree;
 import de.kleinert.parsewisp.testutil.PT;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -48,5 +49,41 @@ class CornerCasesTests {
                 new HashSet<>(Parsewisp.parser("S = 'a' E {1,3} 'b'\nE = eps").parses(
                         "ab",
                         ParsingOptions.getDefault().withStopEarlyOnEmptyRepetition(false))));
+    }
+
+    @Test
+    void thatEmbedFailureInParseTreeFailure() {
+        var p = Parsewisp.parser("""
+                expression = add
+                add = mul (('+'|'-') mul)*
+                mul = pow (('*'|'/') pow)*
+                pow = num ('^' num)*
+                num = '0x'? #'[+\\-]?\\d+'
+                """);
+        var text = "0x4+0x1m";
+        var opts = ParsingOptions.getDefault().withEmbedFailureInParseTree(true);
+        Assertions.assertDoesNotThrow(() -> p.parse(text));
+        Assertions.assertDoesNotThrow(() -> p.parse(text, opts));
+        var tree = p.parse(text, opts);
+        Assertions.assertInstanceOf(ParseTree.class, tree);
+    }
+
+    @Test
+    void thatEmbedFailureInParseTreeFailureMulti() {
+        var p = Parsewisp.parser("""
+                expression = add
+                add = mul (('+'|'-') mul)*
+                mul = pow (('*'|'/') pow)*
+                pow = num ('^' num)*
+                num = '0x'? #'[+\\-]?\\d+'
+                """);
+        var text = "0x4+0x1m";
+        var opts = ParsingOptions.getDefault().withEmbedFailureInParseTree(true);
+        Assertions.assertDoesNotThrow(() -> p.parse(text));
+        Assertions.assertDoesNotThrow(() -> p.parse(text, opts));
+        var tree = p.parses(text, opts);
+        Assertions.assertTrue(tree.isSuccess());
+        Assertions.assertFalse(tree.isEmpty());
+        Assertions.assertEquals(p.parse(text, opts), tree.get(0));
     }
 }

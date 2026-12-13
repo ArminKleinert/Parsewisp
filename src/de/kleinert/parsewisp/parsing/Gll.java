@@ -320,7 +320,10 @@ public final class Gll {
         var gll = new Gll(tramp, iterativeDeepening, printer, stopRepetitionsIfInfiniteRepetitionHappens);
         gll.startParser(tramp, parser, partial);
         final @NotNull var allParses = gll.run(resultLimit);
-        return ParsesResult.make(allParses);
+        if (!allParses.isEmpty())
+            return ParsesResult.make(allParses.getFirst());
+        var fn = Gll.parseEmbedFailure(grammar, start, text, partial, iterativeDeepening, printer);
+        return ParsesResult.make(new ParsesResult.LazyResultList(i -> i == 0 ? fn : null, 1));
     }
 
     @NotNull Listener nodeListener(
@@ -439,7 +442,7 @@ public final class Gll {
                 stopEarlyOnEmptyRepetition, resultLimit);
     }
 
-    private static @NotNull ParseResult parseEmbedFailureAfterFail(
+    private static @NotNull ParseTree parseEmbedFailureAfterFail(
             final @NotNull Grammar grammar,
             final @NotNull Sym start,
             final @NotNull String text,
@@ -453,8 +456,9 @@ public final class Gll {
         gll.startParser(tramp, parser, partial);
         final @NotNull var allParses = gll.run(1);
         if (!allParses.isEmpty())
-            return ParseResult.make(allParses.getFirst());
-        return gll.buildFailureNode(start, text, 0, text.length());
+            return (ParseTree) ParseResult.make(allParses.getFirst());
+        var fn = gll.buildFailureNode(start, text, failIndex, text.length());
+        return ParseTree.create(new Node.NodeTreeTag(start), List.of(fn), fn.start(), fn.end());
     }
 
     /**
@@ -471,7 +475,7 @@ public final class Gll {
      * @see ParsingOptions#embedFailureInParseTree()
      * @since 0.9.7
      */
-    public static @NotNull ParseResult parseEmbedFailure(
+    public static @NotNull ParseTree parseEmbedFailure(
             final @NotNull Grammar grammar,
             final @NotNull Sym start,
             final @NotNull String text,
@@ -479,7 +483,7 @@ public final class Gll {
             final boolean iterativeDeepening,
             final @NotNull GrammarPrinter printer) {
         final @NotNull var result = parse(grammar, start, text, partial, iterativeDeepening, printer);
-        if (!(result instanceof ParseFailure)) return result;
+        if (!(result instanceof ParseFailure)) return result.castToParseSuccess();
         return parseEmbedFailureAfterFail(grammar, start, text, ((ParseFailure) result).index(), partial, iterativeDeepening, printer);
     }
 }
